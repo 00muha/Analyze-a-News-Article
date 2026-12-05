@@ -22,7 +22,11 @@ def count_specific_word(text: str, search_word: str) -> int:
         return 0
 
     target = search_words[0].casefold()
-    return sum(word.casefold() == target for word in _words(text))
+    count = 0
+    for word in _words(text):
+        if word.casefold() == target:
+            count += 1
+    return count
 
 
 def identify_most_common_word(text: str) -> str | None:
@@ -54,7 +58,16 @@ def count_sentences(text: str) -> int:
     if not text.strip():
         return 1
 
-    return len(re.findall(r"[.!?]+", text))
+    sentence_count = 0
+    index = 0
+    while index < len(text):
+        if text[index] in ".!?":
+            sentence_count += 1
+            while index < len(text) and text[index] in ".!?":
+                index += 1
+        else:
+            index += 1
+    return sentence_count
 
 
 def main() -> None:
